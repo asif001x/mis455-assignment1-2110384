@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Base Styles & Centering Layout 
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    /* Premium Modern Pink Gradient Background */
+    background: linear-gradient(135deg, #ff007f 0%, #ff758c 50%, #ff7eb3 100%);
+    color: #2d3748;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center;     /* Centers vertically */
+    padding: 20px;
+}
+
+/* ==========================================================================
+   Project Card Styles 
+   ========================================================================== */
+.project-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.project-card {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(255, 0, 127, 0.15); /* Pink tint shadow for depth */
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Top Laptop/Code Icon */
+.icon-header {
+    font-size: 3rem;
+    color: #ff007f; /* Matching pink accent color */
+    margin-bottom: 15px;
+}
+
+.project-card h1 {
+    font-size: 2.2rem;
+    color: #1a202c;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 1.05rem;
+    color: #ff007f;
+    font-weight: 600;
+    margin-bottom: 25px;
+    letter-spacing: 0.5px;
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background: #e2e8f0;
+    margin: 20px auto;
+    width: 85%;
+}
+
+/* Individual Project Blocks */
+.project-item {
+    text-align: left;
+    background-color: #fff5f8;
+   padding: 18px;
+    border-left: 4px solid #ff007f;
+    border-radius: 4px 8px 8px 4px;
+    margin-bottom: 15px;
+}
+
+.project-item h3 {
+    font-size: 1.15rem;
+    color: #1a202c;
+    margin-bottom: 6px;
+}
+
+.project-item p {
+    font-size: 0.95rem;
+    color: #4a5568;
+    line-height: 1.5;
+}

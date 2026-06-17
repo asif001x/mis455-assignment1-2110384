@@ -1,0 +1,122 @@
+/* ==========================================================================
+   Base Styles & Centering Layout 
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    /* Premium Royal Blue Gradient Background */
+    background: linear-gradient(135deg, #0b3c5d 0%, #328cc1 50%, #d9b310 100%);
+    color: #2d3748;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center;     /* Centers vertically */
+    padding: 20px;
+}
+
+/* ==========================================================================
+   Contact Card Styles 
+   ========================================================================== */
+.contact-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.contact-card {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); /* Deepened shadow for depth over the blue background */
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Subtle bounce interaction on hover */
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Top Envelope Icon */
+.icon-header {
+    font-size: 3rem;
+    color: #328cc1;
+    margin-bottom: 15px;
+}
+
+.contact-card h1 {
+    font-size: 2.2rem;
+    color: #1a202c;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 1.05rem;
+    color: #328cc1;
+    font-weight: 600;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background: #e2e8f0;
+    margin: 20px auto;
+    width: 75%;
+}
+
+.description {
+    font-size: 0.95rem;
+    color: #718096;
+    line-height: 1.6;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.social-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #f7fafc;
+    color: #4a5568;
+    font-size: 1.3rem;
+    text-decoration: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.social-btn:hover {
+    color: #ffffff;
+    transform: scale(1.15);
+}
+
+.social-btn.facebook:hover {
+    background-color: #3b5998; 
+}
+
+.social-btn.instagram:hover {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); /* Authentic IG Brand Color */
+}
+
+.social-btn.linkedin:hover {
+    background-color: #0077b5; /* Authentic LinkedIn Brand Color */
+}
