@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Base Styles & Centering Layout 
+   Base Styles & Centering Layout (Flexbox Axis Configuration)
    ========================================================================== */
 * {
     margin: 0;
@@ -9,86 +9,114 @@
 
 body {
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    /* Premium Modern Light Green Gradient Background */
     background: linear-gradient(135deg, #a8ff78 0%, #78ffd6 100%);
     color: #2d3748;
     min-height: 100vh;
+    
+    /* FLEXBOX CONTROLS THE ENTIRE SCREEN VIEW: 
+       By changing direction to 'column', we force the navbar to lock 
+       at the top and allow the hero container to fill up the remaining viewport. */
     display: flex;
-    flex-direction: column;
+    flex-direction: column; 
+}
+
+/* Custom Google Font Class */
+.military-font {
+    font-family: "Black Ops One", system-ui, sans-serif;
+    font-weight: 400;
+    font-style: normal;
 }
 
 /* ==========================================================================
-   Navigation Bar 
+   1. Navigation Bar (Using Strict CSS Grid Matrix Rules)
    ========================================================================== */
-ul.navbar {
-    list-style-type: none;
-    background-color: rgba(45, 55, 72, 0.15); /* Subtle dark translucent navbar block */
+.navbar-container {
+    width: 100%;
+    background-color: rgba(45, 55, 72, 0.15);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    overflow: hidden;
-    padding: 6px 16px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    width: 100%;
+    padding: 8px 16px;
 }
 
-ul.navbar li {
-    float: left;
+ul.navbar {
+    list-style-type: none;
+    
+    /* CSS GRID APPLIED HERE:
+       Instead of float:left or inline-blocks, Grid sets up a definitive structural coordinate system.
+       repeat(5, max-content) safely constructs 5 standalone vertical tracks that size themselves 
+       identically to their internal link word character count. */
+    display: grid;
+    grid-template-columns: repeat(5, max-content);
+    gap: 12px;
+    justify-content: start;
 }
 
 ul.navbar li a {
     display: block;
-    color: #2d3748; /* Darker text links for optimal visibility */
+    color: #2d3748;
     text-align: center;
-    padding: 14px 18px;
+    padding: 12px 18px;
     text-decoration: none;
     font-size: 0.95rem;
     font-weight: 600;
     letter-spacing: 0.5px;
     transition: all 0.2s ease;
-    border-radius: 4px;
+    border-radius: 6px;
 }
 
-ul.navbar li a:hover {
+ul.navbar li a:hover, 
+ul.navbar li a.active {
     background-color: rgba(45, 55, 72, 0.1);
-    color: #0b6623; /* Forest green text emphasis on hover */
+    color: #0b6623;
 }
 
 /* ==========================================================================
-   Glow Glass Maintenance Card
+   Glow Glass Card Layout (Using Centering Flexbox Rules)
    ========================================================================== */
 .hero-container {
-    flex: 1;
+    /* Takes up all remaining vertical viewport space leftover by the navbar */
+    flex: 1; 
+    
+    /* FLEXBOX USED FOR PERFECT BLOCK CENTERING:
+       justify-content centers along the main-axis (vertical column track)
+       align-items centers across the cross-axis (horizontal row line) */
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: center; 
     width: 100%;
     padding: 40px 20px;
 }
 
 .maintenance-card {
-    background: rgba(255, 255, 255, 0.65); /* Increased opacity for sharp text over light background */
+    background: rgba(255, 255, 255, 0.7);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.5);
-    padding: 50px 40px;
+    padding: 45px 35px;
     border-radius: 24px;
-    box-shadow: 0 20px 40px rgba(12, 74, 96, 0.12); /* Clean subtle drop shadow */
-    max-width: 520px;
+    box-shadow: 0 20px 40px rgba(12, 74, 96, 0.12);
+    max-width: 540px;
     width: 100%;
     text-align: center;
     position: relative;
     transition: transform 0.3s ease;
+    
+    /* FLEXBOX WITHIN CARD:
+       Forces all child blocks to line up vertically down the screen from item 1 to item X. */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .maintenance-card:hover {
     transform: translateY(-5px);
 }
 
+/* Live Pulse Status Badge */
 .status-badge {
     position: absolute;
     top: -15px;
-    left: 50%;
-    transform: translateX(-50%);
     background: #ffffff;
     border: 1px solid #78ffd6;
     padding: 6px 16px;
@@ -120,38 +148,35 @@ ul.navbar li a:hover {
 }
 
 /* ==========================================================================
-   Typography & Elements
+   Typography
    ========================================================================== */
 .icon-header {
     font-size: 3.5rem;
     background: linear-gradient(45deg, #0b6623, #15803d);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 h1 {
-    font-size: 2.6rem;
+    font-size: 2.8rem;
     color: #1a202c;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    margin-bottom: 4px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
 }
 
 .subtitle {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     color: #0b6623;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 20px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
 }
 
 .divider {
     border: 0;
     height: 1px;
     background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0) 100%);
-    margin: 20px auto;
+    margin: 15px auto;
     width: 90%;
 }
 
@@ -159,15 +184,61 @@ h1 {
     font-size: 0.95rem;
     color: #4a5568;
     line-height: 1.6;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
+/* ==========================================================================
+   2. Upcoming Feature Segment Block (Using CSS Grid Tracks)
+   ========================================================================== */
+.features-grid {
+    /* TWO-DIMENSIONAL GRID APPLIED HERE:
+       The instruction 'repeat(3, 1fr)' automatically sections out 3 perfectly balanced 
+       fractional space structures inside the boundary card. Grid monitors the cells layout cleanly. */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.grid-item {
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    padding: 14px 10px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+}
+
+.grid-item i {
+    font-size: 1.4rem;
+    color: #15803d;
+}
+
+.grid-item span {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #4a5568;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   3. Progress Metrics (Using Linear Axis Flexbox Spacing)
+   ========================================================================== */
 .progress-section {
+    width: 100%;
     text-align: left;
-    margin-top: 10px;
+    margin-bottom: 25px;
 }
 
 .progress-info {
+    /* ROW-BASED FLEXBOX APPLIED HERE:
+       Instead of standard positioning tricks, display:flex organizes content along a flat horizontal row.
+       'justify-content: space-between' pushes the label to the far left and the metric to the far right. */
     display: flex;
     justify-content: space-between;
     font-size: 0.85rem;
@@ -191,4 +262,56 @@ h1 {
     background: linear-gradient(90deg, #10b981, #059669);
     border-radius: 999px;
     box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+}
+
+/* ==========================================================================
+   4. Explainer Terminal Block Formatting
+   ========================================================================== */
+.layout-explainer {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.04);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: left;
+    border: 1px dashed rgba(0, 0, 0, 0.08);
+}
+
+.explainer-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.explainer-box {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.explainer-box strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.flex-explanation {
+    background-color: rgba(16, 185, 129, 0.08);
+    border-left: 4px solid #10b981;
+    margin-bottom: 10px;
+}
+
+.flex-explanation strong {
+    color: #059669;
+}
+
+.grid-explanation {
+    background-color: rgba(5, 117, 230, 0.08);
+    border-left: 4px solid #0575e6;
+}
+
+.grid-explanation strong {
+    color: #0575e6;
 }

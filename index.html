@@ -6,17 +6,24 @@
     <title>My Portfolio</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <ul class="navbar">
-        <li><a href="#" target="_blank">Home</a></li>
-        <li><a href="about.html" target="_blank">About</a></li>
-        <li><a href="contract.html" target="_blank">Contract</a></li>
-        <li><a href="project.html" target="_blank">Projects</a></li>
-        <li><a href="skill.html" target="_blank">Skill</a></li>
-    </ul>
+    <!-- 1. NAVIGATION BAR (Powered by CSS Grid) -->
+    <nav class="navbar-container">
+        <ul class="navbar">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="about.html" target="_blank">About</a></li>
+            <li><a href="contract.html" target="_blank">Contact</a></li>
+            <li><a href="project.html" target="_blank">Projects</a></li>
+            <li><a href="skill.html" target="_blank">Skill</a></li>
+        </ul>
+    </nav>
 
+    <!-- MAIN BODY WRAPPER (Powered by Flexbox Column) -->
     <div class="hero-container">
         <div class="maintenance-card">
             
@@ -29,8 +36,8 @@
                 <i class="fa-solid fa-code-branch"></i>
             </div>
             
-            <h1>My Portfolio</h1>
-            <p class="subtitle">Under Maintenance</p>
+            <h1 class="military-font">My Portfolio</h1>
+            <p class="subtitle military-font">Under Maintenance</p>
             
             <hr class="divider">
             
@@ -39,6 +46,23 @@
                 New projects, cleaner code, and refined architectures are on the way. Stay tuned!
             </p>
 
+            <!-- 2. UPCOMING FEATURES (Powered by a 3-Column CSS Grid) -->
+            <div class="features-grid">
+                <div class="grid-item">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <span>Apps</span>
+                </div>
+                <div class="grid-item">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>AI Models</span>
+                </div>
+                <div class="grid-item">
+                    <i class="fa-solid fa-microchip"></i>
+                    <span>Hardware</span>
+                </div>
+            </div>
+
+            <!-- 3. PROGRESS SECTION (Powered by Flexbox Row) -->
             <div class="progress-section">
                 <div class="progress-info">
                     <span>Deployment Progress</span>
@@ -46,6 +70,23 @@
                 </div>
                 <div class="progress-bar">
                     <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 NEW CONTENT: VISUAL LAYOUT CHEAT SHEET
+                 ========================================== -->
+            <div class="layout-explainer">
+                <h4 class="explainer-title"><i class="fa-solid fa-terminal"></i> Layout System Inspector</h4>
+                
+                <div class="explainer-box flex-explanation">
+                    <strong><i class="fa-solid fa-arrows-left-right"></i> Flexbox (1D System)</strong>
+                    <p>Used for the main body wrapper and progress section. Flexbox controls alignment along a single axis at a time. It is perfect for centering components or stretching inner items proportionally.</p>
+                </div>
+
+                <div class="explainer-box grid-explanation">
+                    <strong><i class="fa-solid fa-table-cells"></i> CSS Grid (2D System)</strong>
+                    <p>Used for the navigation bar and the upcoming features cards. Grid controls elements across columns and rows simultaneously. It handles strict, symmetrical, multi-column blocks cleanly.</p>
                 </div>
             </div>
 

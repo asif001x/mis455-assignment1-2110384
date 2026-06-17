@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Base Styles & Centering Layout 
+   Base Styles & Centering Layout (Flexbox)
    ========================================================================== */
 * {
     margin: 0;
@@ -9,18 +9,31 @@
 
 body {
     font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    /* Premium Royal Blue Gradient Background */
     background: linear-gradient(135deg, #0b3c5d 0%, #328cc1 50%, #d9b310 100%);
     color: #2d3748;
     min-height: 100vh;
+    
+    /* FLEXBOX USED HERE: Centers the single contact container element 
+       perfectly in the exact middle of the screen viewport */
     display: flex;
-    justify-content: center; /* Centers horizontally */
-    align-items: center;     /* Centers vertically */
+    justify-content: center; 
+    align-items: center;     
     padding: 20px;
 }
 
+/* Font Assignments */
+.black-ops-one-regular {
+    font-family: "Black Ops One", system-ui, sans-serif;
+    font-weight: 400;
+}
+
+.ole-regular {
+    font-family: "Ole", cursive, sans-serif;
+    font-weight: 400;
+}
+
 /* ==========================================================================
-   Contact Card Styles 
+   Contact Card Styles (Flexbox Column)
    ========================================================================== */
 .contact-container {
     display: flex;
@@ -31,16 +44,20 @@ body {
 
 .contact-card {
     background: #ffffff;
-    padding: 40px 30px;
-    border-radius: 16px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); /* Deepened shadow for depth over the blue background */
+    padding: 45px 35px;
+    border-radius: 24px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); 
     max-width: 450px;
     width: 100%;
     text-align: center;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    
+    /* FLEXBOX USED HERE: Arranges card content elements vertically down the page */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-/* Subtle bounce interaction on hover */
 .contact-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
@@ -48,24 +65,22 @@ body {
 
 /* Top Envelope Icon */
 .icon-header {
-    font-size: 3rem;
+    font-size: 3.5rem;
     color: #328cc1;
     margin-bottom: 15px;
 }
 
 .contact-card h1 {
-    font-size: 2.2rem;
+    font-size: 2.4rem;
     color: #1a202c;
     margin-bottom: 6px;
-    font-weight: 700;
 }
 
 .subtitle {
-    font-size: 1.05rem;
+    font-size: 1.2rem;
     color: #328cc1;
-    font-weight: 600;
     margin-bottom: 20px;
-    letter-spacing: 0.5px;
+    letter-spacing: 1px;
 }
 
 .divider {
@@ -82,23 +97,36 @@ body {
     line-height: 1.6;
 }
 
+/* ==========================================================================
+   Social Link Track Layout (CSS Grid)
+   ========================================================================== */
 .social-links {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 25px;
+    margin-top: 30px;
+    width: 100%;
+    
+    /* CSS GRID USED HERE: Sets up explicit multi-column spaces.
+       repeat(3, max-content) creates 3 columns side-by-side that conform 
+       precisely to the width of the circular button elements. */
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    gap: 20px;                 /* Clean pixel gaps managed across columns */
+    justify-content: center;   /* Centers the entire 3-column row element layout block */
 }
 
 .social-btn {
-    display: inline-flex;
+    /* FLEXBOX IS USED WITHIN INNER BUTTONS:
+       Perfectly centers individual FontAwesome vector icons directly 
+       in the center of their circular background discs. */
+    display: flex;
     justify-content: center;
     align-items: center;
-    width: 50px;
-    height: 50px;
+    
+    width: 55px;
+    height: 55px;
     border-radius: 50%;
     background-color: #f7fafc;
     color: #4a5568;
-    font-size: 1.3rem;
+    font-size: 1.4rem;
     text-decoration: none;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
     transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -107,6 +135,7 @@ body {
 .social-btn:hover {
     color: #ffffff;
     transform: scale(1.15);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
 }
 
 .social-btn.facebook:hover {
@@ -114,9 +143,9 @@ body {
 }
 
 .social-btn.instagram:hover {
-    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); /* Authentic IG Brand Color */
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); 
 }
 
 .social-btn.linkedin:hover {
-    background-color: #0077b5; /* Authentic LinkedIn Brand Color */
+    background-color: #0077b5; 
 }
